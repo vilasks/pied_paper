@@ -4,13 +4,20 @@ import chartImg from '../assets/chart.jpg';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faArrowTrendUp, faBook, faDollarSign, faChartLine, faBolt, faShieldAlt, faCrosshairs } from '@fortawesome/free-solid-svg-icons';
 import { faBitcoin, faEthereum } from '@fortawesome/free-brands-svg-icons';
+
+import { useContext, useEffect } from "react";
+import useData from "../hooks/useData";
+import SymbolPrice from "../components/symbolprice";
+import SymbolRow from "../components/symbolrow";
+
+
 export default function Home() {
     const coins = [
         {
             icon: faBitcoin,
             color: 'bg-yellow-400',
             name: 'Bitcoin',
-            symbol: 'BTC',
+            symbol: 'BTCUSD',
             price: '$64,281.90',
             change: '+2.41%',
             changeColor: 'text-green-600',
@@ -24,7 +31,7 @@ export default function Home() {
             icon: faEthereum,
             color: 'bg-purple-400',
             name: 'Ethereum',
-            symbol: 'ETH',
+            symbol: 'ETHUSD',
             price: '$3,452.12',
             change: '+1.18%',
             changeColor: 'text-green-600',
@@ -38,7 +45,7 @@ export default function Home() {
             icon: faDollarSign,
             color: 'bg-green-300',
             name: 'Solana',
-            symbol: 'SOL',
+            symbol: 'SOLUSD',
             price: '$145.67',
             change: '-3.12%',
             changeColor: 'text-red-500',
@@ -49,6 +56,8 @@ export default function Home() {
             ),
         },
     ];
+    
+
     return (
         <>
             <Header />
@@ -96,29 +105,13 @@ export default function Home() {
                                     <th className="py-2 px-2 text-xs font-semibold text-gray-500">ASSET</th>
                                     <th className="py-2 px-2 text-xs font-semibold text-gray-500">PRICE</th>
                                     <th className="py-2 px-2 text-xs font-semibold text-gray-500">24H CHANGE</th>
-                                    <th className="py-2 px-2 text-xs font-semibold text-gray-500">VOLUME (24H)</th>
-                                    <th className="py-2 px-2 text-xs font-semibold text-gray-500">MARKET CAP</th>
+                                    <th className="py-2 px-2 text-xs font-semibold text-gray-500">TURNONVER (24H)</th>
                                     <th className="py-2 px-2 text-xs font-semibold text-gray-500">LAST 7 DAYS</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 {coins.map((coin) => (
-                                    <tr key={coin.name} className="hover:bg-blue-100 transition">
-                                        <td className="py-3 px-2 flex items-center gap-3 min-w-[180px]">
-                                            <span className={`w-8 h-8 flex items-center justify-center rounded-full ${coin.color}`}>
-                                                <FontAwesomeIcon icon={coin.icon} className="text-white text-lg" />
-                                            </span>
-                                            <div>
-                                                <div className="font-semibold text-base leading-tight">{coin.name}</div>
-                                                <div className="text-xs text-gray-500 font-mono">{coin.symbol}</div>
-                                            </div>
-                                        </td>
-                                        <td className="py-3 px-2 font-semibold">{coin.price}</td>
-                                        <td className={`py-3 px-2 font-semibold ${coin.changeColor}`}>{coin.change}</td>
-                                        <td className="py-3 px-2">{coin.volume}</td>
-                                        <td className="py-3 px-2">{coin.marketCap}</td>
-                                        <td className="py-3 px-2">{coin.chart}</td>
-                                    </tr>
+                                    <SymbolRow coin={coin}/>
                                 ))}
                             </tbody>
                         </table>
